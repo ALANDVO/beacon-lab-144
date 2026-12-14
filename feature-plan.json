@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "current_feature": "bot-fleet-api",
+  "features": [
+    {
+      "id": "bot-fleet-api",
+      "title": "Bot Fleet API",
+      "status": "done",
+      "acceptance": [
+        "GET /api/bots returns list of bots",
+        "POST /api/bots creates a new bot",
+        "GET /api/bots/{bot_id} returns single bot"
+      ],
+      "implementation": [
+        "app/main.py FastAPI app with direct route definitions",
+        "app/database.py in-memory bot storage",
+        "tests/test_bots.py pytest tests"
+      ],
+      "tests": [
+        "tests/test_bots.py"
+      ]
+    }
+  ],
+  "features_completed": [
+    "bot-fleet-api"
+  ]
+}
