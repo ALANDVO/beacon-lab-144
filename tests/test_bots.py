@@ -55,3 +55,17 @@ def test_get_bot_not_found(client):
     response = client.get("/api/bots/nonexistent-id")
     assert response.status_code == 404
     assert "Bot not found" in response.json()["detail"]
+
+def test_patch_bot_status(client):
+    """PATCH /api/bots/{bot_id}/status updates bot status via query parameter."""
+    response = client.patch("/api/bots/bot-001/status?status=idle")
+    assert response.status_code == 200
+    updated = response.json()
+    assert updated["status"] == "idle"
+    assert updated["id"] == "bot-001"
+
+def test_patch_bot_status_404(client):
+    """PATCH /api/bots/{bot_id}/status returns 404 for missing bot."""
+    response = client.patch("/api/bots/nonexistent/status?status=idle")
+    assert response.status_code == 404
+    assert "Bot not found" in response.json()["detail"]

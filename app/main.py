@@ -57,3 +57,13 @@ def get_bot(bot_id: str):
 def health():
     """Health check."""
     return {"status": "ok"}
+
+
+@app.patch("/api/bots/{bot_id}/status", response_model=dict)
+def update_bot_status_endpoint(bot_id: str, status: str = None):
+    """Update a bot's status via query parameter."""
+    from app.database import update_bot_status
+    updated = update_bot_status(bot_id, status)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Bot not found")
+    return updated
