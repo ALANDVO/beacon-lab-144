@@ -1,8 +1,17 @@
 # Changelog
 
-## 1.1.0 — work-in-progress checkpoint
+## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.1.0 — work-in-progress checkpoint
+
+Partial code published for continued development.
+
+### Fixed
+- **PATCH /api/bots/{bot_id}/status** now requires `?status=` query parameter; previously `status: str = None` default silently set bot status to `None`
+
+### Known issues: STATUS.md.
 
 ## 1.0.0 — work-in-progress checkpoint
 
