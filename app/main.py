@@ -60,7 +60,7 @@ def health():
 
 
 @app.patch("/api/bots/{bot_id}/status", response_model=dict)
-def update_bot_status_endpoint(bot_id: str, status: str = None):
+def update_bot_status_endpoint(bot_id: str, status: str):
     """Update a bot's status via query parameter."""
     from app.database import update_bot_status
     updated = update_bot_status(bot_id, status)

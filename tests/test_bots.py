@@ -64,6 +64,11 @@ def test_patch_bot_status(client):
     assert updated["status"] == "idle"
     assert updated["id"] == "bot-001"
 
+
+def test_patch_bot_status_missing_status_returns_422(client):
+    """PATCH /api/bots/{bot_id}/status without status returns 422."""
+    response = client.patch("/api/bots/bot-001/status")
+    assert response.status_code == 422
 def test_patch_bot_status_404(client):
     """PATCH /api/bots/{bot_id}/status returns 404 for missing bot."""
     response = client.patch("/api/bots/nonexistent/status?status=idle")
